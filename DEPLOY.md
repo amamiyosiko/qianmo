@@ -11,32 +11,17 @@
 在服务器上：
 
 ```sh
-cd ~
-git clone https://github.com/你的用户名/qianmo.git qianmo-src
+mkdir -p ~/apps
+git clone git@github-qianmo:amamiyosiko/qianmo.git ~/apps/qianmo
 ```
 
 仓库里没有 `config.php`，服务器上原本那份继续用，部署时会被跳过。
 
-建部署脚本：
+部署脚本在仓库里，复制出来即可（别手打多行脚本，终端粘贴容易串行）：
 
 ```sh
-cat > ~/deploy-qianmo.sh <<'EOF'
-#!/bin/sh
-set -e
-
-SRC="$HOME/qianmo-src"
-DST="$HOME/domains/akiknewa.serv00.net/public_html/qianmo"
-
-cd "$SRC"
-git pull --ff-only
-
-tar -C "$SRC" --exclude=.git --exclude=config.php --exclude=data.csv -cf - . \
-  | tar -C "$DST" -xf -
-
-echo "deployed $(date '+%F %T')"
-EOF
-
-chmod +x ~/deploy-qianmo.sh
+cp ~/apps/qianmo/tools/deploy.sh ~/deploy.sh
+chmod +x ~/deploy.sh
 ```
 
 ## 日常更新
@@ -52,7 +37,7 @@ git push
 服务器上：
 
 ```sh
-~/deploy-qianmo.sh
+~/deploy.sh qianmo
 ```
 
 ## 回滚
