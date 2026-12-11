@@ -1,0 +1,30 @@
+# 禁止外部下载配置文件、数据文件、备份与日志
+<FilesMatch "^(config\.php|data\.csv|queries\.log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 所有 .sql / .csv / .log 一律不给下载（含 schema、备份文件）
+<FilesMatch "\.(sql|csv|log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 如果备份目录退回到了 web 目录内，一并挡掉
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^_backup/ - [F,L]
+</IfModule>
+
+# 默认首页：index.php 优先，旧的 index.html 会被它挡住
+DirectoryIndex index.php index.html

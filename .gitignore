@@ -1,0 +1,25 @@
+# 绝不进版本库的东西
+
+# 真实配置（含数据库密码、后台密码、公众号 Token）
+/config.php
+
+# 一次性安装脚本：有建表/导数据权限，不该回到服务器
+/install.php
+/install2.php
+/install3.php
+
+# 资源数据（内容会变，且体积会涨）
+/data.csv
+
+# 运行产生的文件
+/*.log
+/queries.log
+/test-result.xml
+/_backup/
+/_qm_backup/
+qianmo-*.sql
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
