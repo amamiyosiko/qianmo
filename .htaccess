@@ -9,8 +9,8 @@
   </IfModule>
 </FilesMatch>
 
-# 所有 .sql / .csv / .log 一律不给下载（含 schema、备份文件）
-<FilesMatch "\.(sql|csv|log)$">
+# 所有 .sql / .csv / .log / .md / .ps1 一律不给下载
+<FilesMatch "\.(sql|csv|log|md|ps1)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
